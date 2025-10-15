@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- PDF核心要求：viewport元标签，确保移动端适配（任务2关键） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>自适应网站主页面</title>
+    <!-- 引入字体图标（按钮图标用） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入Google字体（匹配CSS中的字体设置） -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <!-- 关联CSS样式文件 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- PDF任务4：Footer固定 - 外层wrapper（配合CSS的flex布局） -->
+    <div class="wrapper">
+        <!-- 顶部小导航 -->
+        <div class="top-header">
+            <div class="top-header-left">
+                <div class="circle blue-circle"></div>
+                <div class="circle white-circle"></div>
+            </div>
+            <div class="top-header-right">
+                <div class="user-icon"><i class="fas fa-user"></i></div>
+            </div>
+        </div>
+
+        <!-- 头部导航 -->
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <h1>Web<span class="highlight">Adaptive</span></h1>
+                </div>
+                <nav>
+                    <!-- PDF任务2：媒体查询策略5 - 移动端转为纵向导航（CSS中适配） -->
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Products</a></li> <!-- PDF策略6：移动端隐藏（CSS中设置） -->
+                        <li class="nav-item"><a href="#" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="contacts.html" class="nav-link">Contacts</a></li>
+                        <li class="nav-item"><a href="#" class="cta-button"><i class="fas fa-phone"></i> Call Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <div class="container">
+                <h1>Adaptive Design for Every Device</h1>
+                <p>Create responsive websites that look great on mobile, tablet, and desktop with modern CSS techniques.</p>
+                <a href="#" class="main-button"><i class="fas fa-arrow-right"></i> Get Started</a>
+            </div>
+        </section>
+
+        <!-- 特性区域（PDF任务3：Grid布局实践 - CSS中PC端2列/移动端1列） -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Key Features</h2>
+                    <p>Built with adaptive principles to ensure seamless experience across all devices.</p>
+                </div>
+                <div class="content">
+                    <!-- 特性1 -->
+                    <div class="content-section feature-item">
+                        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>Mobile-First</h3>
+                        <p>Optimized for mobile devices first, then scales up to desktop.</p>
+                    </div>
+                    <!-- 特性2 -->
+                    <div class="content-section feature-item">
+                        <div class="feature-icon"><i class="fas fa-tablet-alt"></i></div>
+                        <h3>Tablet Ready</h3>
+                        <p>Perfect layout adjustment for 768px-1023px tablet screens.</p>
+                    </div>
+                    <!-- 特性3 -->
+                    <div class="content-section feature-item">
+                        <div class="feature-icon"><i class="fas fa-desktop"></i></div>
+                        <h3>Desktop Optimized</h3>
+                        <p>Wide-screen layout with multi-column design for large monitors.</p>
+                    </div>
+                    <!-- 特性4 -->
+                    <div class="content-section feature-item">
+                        <div class="feature-icon"><i class="fas fa-arrows-alt"></i></div>
+                        <h3>Flexible Sizing</h3>
+                        <p>Uses max-width/min-height (PDF核心属性) to avoid horizontal scroll.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行动召唤区域 -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Build Your Adaptive Site?</h2>
+                <p>Contact our team to get personalized support for your project.</p>
+                <a href="contacts.html" class="new-contact-button"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+        </section>
+
+        <!-- 页脚（PDF任务4：固定在底部 - 依赖CSS的wrapper flex布局） -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section about-footer">
+                        <h3>About Us</h3>
+                        <p>We specialize in creating adaptive websites that meet modern design standards and user experience needs.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-section links-footer">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Portfolio</a></li>
+                            <li><a href="contacts.html">Contacts</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section contact-footer">
+                        <h3>Contact Info</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Adaptive St, Web City</li>
+                            <li><i class="fas fa-phone"></i> +1 (123) 456-7890</li>
+                            <li><i class="fas fa-envelope"></i> info@webadaptive.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 WebAdaptive. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 滚动时头部样式变化（增强交互） -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

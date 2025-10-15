@@ -1,0 +1,673 @@
+/* 基础样式设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #444;
+    background-color: #f7fafc;
+}
+.container {
+    /* PDF任务2：策略2 - 容器用max-width替代width，避免水平滚动（关键） */
+    max-width: 1200px; 
+    width: 90%; /* 小屏幕时占满90%宽度 */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* PDF任务4：Footer固定 - 方法1：Flex布局（外层wrapper，已用vh） */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    /* 核心：100vh = 视口高度100%，确保容器占满屏幕，为Footer固定打基础 */
+    min-height: 100vh; 
+}
+/* 内容区自动占满剩余空间，将Footer挤到底部 */
+.features, .cta, .contact-content, .map-section, .page-title, .hero {
+    flex-grow: 1;
+}
+
+/* PDF任务4：Footer固定 - 方法2：calc() + vh（补充实现，与Flex方法并存供选择） */
+/* 若不使用wrapper，可给body直接设置calc()高度，适配无外层容器场景 */
+body.without-wrapper {
+    /* 核心：100vh（视口高度） - 180px（Footer总高度=5rem上下内边距+100px内容高） */
+    min-height: calc(100vh - 180px); 
+    padding-bottom: 180px; /* 预留Footer高度，避免内容被遮挡 */
+}
+/* 对应方法2的Footer样式，固定高度用于calc()计算 */
+.footer-calc {
+    background: #1a365d;
+    color: #fff;
+    /* 固定高度，确保calc()计算准确（5rem=80px，2rem=32px，总高度≈180px） */
+    padding: 5rem 0 2rem; 
+    height: 180px;
+    position: relative;
+    margin-top: -180px; /* 负margin拉回视口底部 */
+}
+
+/* 头部导航样式 */
+header {
+    background: #1a365d;
+    color: #fff;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background 0.3s ease;
+}
+header.scrolled {
+    background: #15305b;
+    padding: 0.7rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.logo {
+    float: left;
+}
+.logo h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 700;
+}
+.highlight {
+    color: #63b3ed;
+}
+nav {
+    float: right;
+}
+.nav-list {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+.nav-item {
+    margin-left: 1.5rem;
+}
+.nav-link {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+.nav-link:hover, .nav-link.active {
+    color: #63b3ed;
+}
+.nav-link.active {
+    font-weight: bold;
+}
+
+/* 按钮通用样式 */
+.cta-button, .main-button, .submit-button, .back-button, .service-button, .new-contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+.cta-button {
+    background: #ed8936;
+    color: #fff;
+}
+.cta-button:hover {
+    background: #dd6b20;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: #fff;
+}
+.cta-button i {
+    margin-right: 8px;
+}
+.main-button {
+    background: #3182ce;
+    color: #fff;
+    margin-top: 1.5rem;
+}
+.main-button:hover {
+    background: #2b6cb0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: #fff;
+}
+.main-button i {
+    margin-right: 8px;
+}
+.service-button {
+    background: transparent;
+    color: #3182ce;
+    border: 2px solid #3182ce;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+}
+.service-button:hover {
+    background: #3182ce;
+    color: #fff;
+}
+.submit-button {
+    background: #38a169;
+    color: #fff;
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+}
+.submit-button:hover {
+    background: #2f855a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.submit-button i {
+    margin-right: 8px;
+}
+.back-button {
+    background: #718096;
+    color: #fff;
+    margin-top: 1rem;
+}
+.back-button:hover {
+    background: #4a5568;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: #fff;
+}
+.back-button i {
+    margin-right: 8px;
+}
+.new-contact-button {
+    background: #54a0ff;
+    color: #fff;
+    align-self: flex-end;
+    margin-top: 1rem;
+}
+.new-contact-button:hover {
+    background: #3887f2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: #fff;
+}
+.new-contact-button i {
+    margin-right: 8px;
+}
+
+/* 英雄区域样式 - 用vh优化响应式高度 */
+.hero {
+    background: url('https://picsum.photos/1920/800') no-repeat center center/cover;
+    color: #fff;
+    /* 核心：用calc()适配不同屏幕，最小高度500px，大屏时为视口高度80% */
+    min-height: calc(80vh); 
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 54, 93, 0.7);
+}
+.hero .container {
+    z-index: 1;
+}
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 700;
+}
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+}
+
+/* 页面标题样式 - 用vh优化内边距 */
+.page-title {
+    background: #f7fafc;
+    /* 核心：用calc()设置内边距，小屏4rem，大屏为视口高度10%（更适配大屏） */
+    padding: calc(4rem + 2vh) 0; 
+    text-align: center;
+}
+.page-title h1 {
+    font-size: 2.5rem;
+    color: #1a365d;
+    margin-bottom: 0.5rem;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 700;
+}
+.page-title p {
+    font-size: 1.1rem;
+    color: #718096;
+}
+
+/* 区域标题样式 */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-header h2 {
+    font-size: 2.2rem;
+    color: #1a365d;
+    margin-bottom: 0.8rem;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 700;
+}
+.section-header p {
+    font-size: 1.1rem;
+    color: #718096;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* 特性区域样式 - 用calc()优化Grid间距 */
+.features {
+    padding: 6rem 0;
+    background: #fff;
+}
+/* PDF任务3：Grid布局实践（PC端2列，移动端1列） */
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* PC端2列 */
+    /* 核心：calc()计算间距，大屏30px，小屏自动缩减为2vw（适配不同宽度） */
+    gap: calc(2vw + 10px); 
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.content-section {
+    flex: 1;
+}
+.feature-item {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.feature-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: #3182ce;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+}
+.feature-item h3 {
+    color: #1a365d;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 600;
+}
+
+/* 行动召唤板块样式 - 用vh优化高度 */
+.cta {
+    background-color: #3867d6;
+    /* 核心：最小高度200px，大屏时为视口高度25%，确保板块不塌陷 */
+    min-height: calc(25vh); 
+    display: flex;
+    align-items: center;
+}
+.cta .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+}
+.cta h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+.cta p {
+    color: #d1d8e0;
+    line-height: 1.6;
+}
+
+/* 联系内容样式 */
+.contact-content {
+    padding: 6rem 0;
+    background: #fff;
+}
+.contact-content .container {
+    /* PDF任务3：Grid布局 - PC端2列/移动端1列 */
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+}
+.contact-form-section h2, .contact-info-section h2 {
+    color: #1a365d;
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 3px solid #3182ce;
+    display: inline-block;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 700;
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #4a5568;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border 0.3s ease;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #3182ce;
+}
+.info-item {
+    display: flex;
+    margin-bottom: 2rem;
+}
+.info-item i {
+    color: #3182ce;
+    font-size: 1.5rem;
+    margin-right: 1.5rem;
+    margin-top: 5px;
+    min-width: 24px;
+}
+.info-item h3 {
+    color: #1a365d;
+    margin-bottom: 0.3rem;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 600;
+}
+.info-item p {
+    color: #718096;
+}
+
+/* 地图样式 - 用calc()优化高度 */
+.map-section {
+    padding: 4rem 0;
+    background: #f7fafc;
+}
+.map-section h2 {
+    color: #1a365d;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 700;
+}
+.map-container {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    /* 核心：最小高度400px，大屏时为视口高度50%，适配不同设备 */
+    height: calc(50vh); 
+    min-height: 400px;
+}
+.map-container img, .map-container iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 页脚基础样式（默认配合Flex方法） */
+footer {
+    background: #1a365d;
+    color: #fff;
+    padding: 5rem 0 2rem;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+.footer-section h3 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #3182ce;
+    display: inline-block;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 600;
+}
+.about-footer p {
+    color: #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+.social-links a {
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    background: #2c5282;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+.social-links a:hover {
+    background: #3182ce;
+}
+.links-footer ul, .contact-footer ul {
+    list-style: none;
+}
+.links-footer ul li, .contact-footer ul li {
+    margin-bottom: 0.8rem;
+}
+.links-footer ul li a {
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.links-footer ul li a:hover {
+    color: #3182ce;
+    padding-left: 5px;
+}
+.contact-footer ul li {
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+}
+.contact-footer ul li i {
+    margin-right: 10px;
+    color: #3182ce;
+}
+.footer-bottom {
+    text-align: left;
+    padding-top: 2rem;
+    border-top: 1px solid #2c5282;
+    color: #a0aec0;
+    font-size: 0.9rem;
+}
+
+/* 顶部模块样式 */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #808080;
+    padding: 10px 20px;
+    border-bottom: 3px solid green;
+}
+.top-header-left {
+    display: flex;
+    align-items: center;
+}
+.circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    position: relative;
+}
+.blue-circle {
+    background-color: blue;
+}
+.white-circle {
+    background-color: white;
+    border: 1px solid blue;
+    left: -15px;
+}
+.top-header-right {
+    display: flex;
+    align-items: center;
+}
+.user-icon {
+    width: 30px;
+    height: 30px;
+    background-color: #0056b3;
+    color: white;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid green;
+}
+.user-icon i {
+    font-size: 16px;
+}
+
+/* PDF任务2：媒体查询策略 - 核心自适应实现（补充calc()适配） */
+/* 1. 平板端（769px-1023px）：调整列数、边距、字体 */
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+    /* 策略1：减少列数（Grid从2列改为1列） */
+    .content {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        max-width: 900px;
+        /* 平板端间距：calc(1.5vw + 8px)，比大屏小，更适配 */
+        gap: calc(1.5vw + 8px);
+    }
+    /* 策略3：减少边距 */
+    .contact-content .container {
+        gap: 2rem;
+    }
+    /* 策略4：缩小字体 */
+    .section-header h2 {
+        font-size: 22px;
+    }
+    .hero h1 {
+        font-size: 3rem;
+    }
+    /* 平板端英雄区高度：calc(70vh)，比大屏低10%，避免过高 */
+    .hero {
+        min-height: calc(70vh);
+    }
+}
+
+/* 2. 移动端（≤768px）：核心适配（PDF 7大策略全覆盖） */
+@media screen and (max-width: 768px) {
+    /* 策略1：导航从横向转为纵向（消除float，flex纵向排列） */
+    .logo {
+        float: none;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    nav {
+        float: none;
+    }
+    .nav-list {
+        flex-direction: column;
+        gap: 10px; /* 策略3：减少间距 */
+    }
+    .nav-item {
+        margin: 0.5rem 0;
+    }
+    .nav-link {
+        font-size: 16px; /* 策略4：缩小字体 */
+    }
+
+    /* 策略2：内容区用max-width，避免水平滚动 */
+    .content {
+        grid-template-columns: 1fr; /* 1列布局 */
+        padding: 15px;
+        max-width: 100%;
+        /* 移动端间距：calc(1vw + 5px)，最小化间距，节省空间 */
+        gap: calc(1vw + 5px);
+    }
+
+    /* 策略3：减少边距/内边距 */
+    .hero {
+        padding: 2rem 0;
+        /* 移动端英雄区高度：calc(60vh)，进一步降低，适配小屏 */
+        min-height: calc(60vh);
+    }
+    .features, .contact-content, .map-section {
+        padding: 3rem 0; /* 减少上下内边距 */
+    }
+
+    /* 策略4：缩小字体 */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    .page-title h1 {
+        font-size: 2rem;
+    }
+
+    /* 策略6：隐藏非必要内容（导航中的“Products”项） */
+    .nav-item:nth-child(2) {
+        display: none;
+    }
+
+    /* 其他布局调整 */
+    .contact-content .container {
+        grid-template-columns: 1fr; /* 联系页1列 */
+    }
+    .footer-content {
+        grid-template-columns: 1fr; /* 页脚1列 */
+    }
+}
+
+/* 3. 小移动端（≤576px）：进一步优化 */
+@media screen and (max-width: 576px) {
+    .hero h1 {
+        font-size: 2rem; /* 策略4：进一步缩小字体 */
+    }
+    .new-contact-button {
+        align-self: center; /* 按钮居中，更适合小屏 */
+    }
+    /* 小移动端英雄区高度：calc(50vh)，最低高度，避免内容溢出 */
+    .hero {
+        min-height: calc(50vh);
+    }
+    /* 小移动端地图高度：calc(40vh)，适配小屏视野 */
+    .map-container {
+        height: calc(40vh);
+        min-height: 300px;
+    }
+}
